@@ -235,11 +235,14 @@ a.carte:hover .carte__pied::after{transform:translateX(6px)}
   padding:0 var(--gouttiere);will-change:transform;
 }
 .panneau{
-  position:relative;flex:0 0 auto;margin:0;
-  width:clamp(280px,44vw,660px);height:clamp(340px,68svh,640px);
+  position:relative;flex:0 0 auto;margin:0;display:block;text-decoration:none;color:inherit;
+  height:clamp(300px,62svh,600px);aspect-ratio:4/5;
   overflow:hidden;background:#0c0a09;
   box-shadow:0 40px 90px -50px #000;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;
 }
+a.panneau:hover{transform:translateY(-6px);box-shadow:0 50px 100px -50px #000}
+a.panneau:hover img{transform:scale(1.04)}
 .panneau img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,.84,.24,1)}
 .panneau figcaption{
   position:absolute;left:0;right:0;bottom:0;padding:clamp(14px,2vw,26px);
@@ -262,7 +265,7 @@ html:not(.js) .defile__piste{overflow-x:auto}
   .defile__tete h2{margin-top:6px}
   .defile__piste{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     padding-bottom:clamp(24px,5vh,50px)}
-  .panneau{scroll-snap-align:center;width:76vw;height:min(60svh,520px)}
+  .panneau{scroll-snap-align:center;width:76vw;height:auto;aspect-ratio:4/5;max-height:56svh}
   .defile__cadre::after{display:none}
   .defile__compteur{display:none}
 }
@@ -470,32 +473,74 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
     <div class="defile__tete">
       <span class="num">02</span>
       <h2>Les <em>paysages</em></h2>
-      <p class="sec__note">Trois décors parmi les sept films.</p>
+      <p class="sec__note">Neuf décors ici, dix-huit films.</p>
     </div>
     <div class="defile__piste" id="piste">
-      <figure class="panneau reveal">
+      <a class="panneau reveal" href="https://youtu.be/1F5m7MQKGGQ" target="_blank" rel="noopener">
         <img src="img/jura.jpg" alt="Marais gelé dans la brume, aube rose sur les roseaux">
         <figcaption>
           <span class="lieu">Le Jura</span>
-          <span class="detail">La glace, à l'aube · 32 min</span>
+          <span class="detail">lacs, brume, forêts · 30 min + 1 min</span>
         </figcaption>
-      </figure>
-      <figure class="panneau reveal">
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/1nHw_P12mlk" target="_blank" rel="noopener">
+        <img src="img/alsace.jpg" alt="Cheminée de pierre, feu vif et chaudrons de cuivre, neige sur le plancher">
+        <figcaption>
+          <span class="lieu">Le Chalet du Jura</span>
+          <span class="detail">feu de cheminée · 3 h + 48 s</span>
+        </figcaption>
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/pshIj7S3veY" target="_blank" rel="noopener">
         <img src="img/bordeaux.jpg" alt="Pont de pierre de Bordeaux sous un orage nocturne, reflets sur le quai">
         <figcaption>
           <span class="lieu">Bordeaux</span>
-          <span class="detail">L'orage sur le pont · 29 min</span>
+          <span class="detail">nuit d'orage, la Garonne · 1 min</span>
         </figcaption>
-      </figure>
-      <figure class="panneau reveal">
-        <img src="img/alsace.jpg" alt="Cheminée de pierre, feu vif et chaudrons de cuivre, neige sur le plancher">
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/JoEyC2agB4k" target="_blank" rel="noopener">
+        <img src="img/amb-bretagne.jpg" alt="Intérieur de chalet, feu de bois et fenêtre battue par la tempête">
+        <figcaption>
+          <span class="lieu">La Bretagne</span>
+          <span class="detail">océan, pluie, feu de bois · 30 min + 1 min</span>
+        </figcaption>
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/LpPu1lb4zlk" target="_blank" rel="noopener">
+        <img src="img/amb-cevennes.jpg" alt="Jardin en terrasses de pierres sèches sous le soleil, collines brumeuses">
+        <figcaption>
+          <span class="lieu">Les Cévennes</span>
+          <span class="detail">pierres, châtaigniers, rivière · 30 min + 1 min</span>
+        </figcaption>
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/IPwYKeBWueE" target="_blank" rel="noopener">
+        <img src="img/amb-verdon.jpg" alt="Eau turquoise entre des rochers clairs dans les gorges">
+        <figcaption>
+          <span class="lieu">Le Verdon</span>
+          <span class="detail">gorges, lavande, eau turquoise · 30 min + 1 min</span>
+        </figcaption>
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/oLdrRKivN80" target="_blank" rel="noopener">
+        <img src="img/amb-vosges.jpg" alt="Sapins dans la brume au bord d'un lac d'altitude">
+        <figcaption>
+          <span class="lieu">Les Vosges</span>
+          <span class="detail">sapins, brume, lacs d'altitude · 37 min + 1 min</span>
+        </figcaption>
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/eMxviboIQv4" target="_blank" rel="noopener">
+        <img src="img/amb-camargue.jpg" alt="Étangs de Camargue, roseaux et lumière rose du soir">
+        <figcaption>
+          <span class="lieu">La Camargue</span>
+          <span class="detail">flamants, roseaux, lumière rose · 2 h + 30 min + 1 min</span>
+        </figcaption>
+      </a>
+      <a class="panneau reveal" href="https://youtu.be/dWIDrDkvafg" target="_blank" rel="noopener">
+        <img src="img/hero.jpg" alt="Ruelle enneigée d'un village alsacien au crépuscule, fenêtres éclairées">
         <figcaption>
           <span class="lieu">L'Alsace</span>
-          <span class="detail">Le feu, la neige · 31 min</span>
+          <span class="detail">village de Noël, neige · 1 min</span>
         </figcaption>
-      </figure>
+      </a>
     </div>
-    <p class="defile__compteur"><b id="compteur">01</b> / 03</p>
+    <p class="defile__compteur"><b id="compteur">01</b> / 09</p>
   </div>
 </section>
 
@@ -509,15 +554,15 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
       <p class="sec__note">À laisser tourner pour travailler, lire ou dormir.</p>
     </div>
     <div class="texte reveal">
-      <p style="margin:0 0 18px">Sept régions, un film d'une trentaine de minutes chacune : la Bretagne sous la tempête, les Cévennes dans la brume, le Jura et ses lacs, le Verdon, les Vosges, un village d'Alsace sous la neige, Bordeaux un soir d'orage. Les versions courtes vivent sur la même chaîne.</p>
+      <p style="margin:0 0 18px">Dix décors filmés en France — de la Bretagne à la Camargue, du Jura au glacier des Bossons — et dix-huit films en tout : des versions longues de trente minutes à trois heures, à laisser tourner pour travailler, lire ou dormir, et des formats courts d'une minute pour les réseaux. Le dixième, le glacier des Bossons tourné en 75 secondes, n'a pas encore sa vignette ici.</p>
       <ul class="regions">
-        <li>Bretagne</li><li>Cévennes</li><li>Jura</li><li>Verdon</li><li>Vosges</li><li>Alsace</li><li>Bordeaux</li>
+        <li>Bretagne</li><li>Cévennes</li><li>Jura</li><li>Vosges</li><li>Verdon</li><li>Camargue</li><li>Alsace</li><li>Bordeaux</li><li>Mont-Blanc</li>
       </ul>
-      <p style="margin:34px 0 0">
+      <p style="margin:34px 0 0;display:flex;flex-wrap:wrap;gap:12px">
         <a class="bouton" href="https://ai-llm-maison.github.io/france-ambiances/" target="_blank" rel="noopener">Voir la vitrine des régions</a>
+        <a class="bouton" href="https://www.youtube.com/@lafranceenambiances" target="_blank" rel="noopener">Les 18 films sur YouTube</a>
       </p>
     </div>
-  </div>
 </div>
 
 <!-- 03 DISQUES -->
@@ -675,7 +720,8 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
     if(!actif){ defile.style.height=''; piste.style.transform=''; return; }
     piste.style.transform='translate3d(0,0,0)';
     course=Math.max(0,piste.scrollWidth-window.innerWidth);
-    defile.style.height=(course+window.innerHeight)+'px';
+    // la bande glisse un peu plus vite que la page : le blocage reste court
+    defile.style.height=(course/1.35+window.innerHeight)+'px';
   }
 
   // ---- parallaxe douce des décors
@@ -708,10 +754,11 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
     // la bande des décors
     if(actif && course>0){
       var dTop=defile.getBoundingClientRect().top+y;
-      var prog=Math.min(1,Math.max(0,(y-dTop)/course));
+      var prog=Math.min(1,Math.max(0,(y-dTop)/(course/1.35)));
       piste.style.transform='translate3d('+(-prog*course).toFixed(1)+'px,0,0)';
       if(compteur){
-        var n='0'+(Math.round(prog*2)+1);
+        var total=piste.children.length;
+        var n=('0'+(Math.round(prog*(total-1))+1)).slice(-2);
         if(compteur.textContent!==n) compteur.textContent=n;
       }
     }
