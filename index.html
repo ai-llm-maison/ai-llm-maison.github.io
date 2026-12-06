@@ -133,6 +133,8 @@ h1 .l:nth-child(3)>span{animation-delay:.5s}
 .bouton:hover{background:rgba(244,233,216,.1);border-color:rgba(244,233,216,.45);transform:translateY(-2px)}
 .bouton--plein{background:var(--terre);border-color:var(--terre)}
 .bouton--plein:hover{background:var(--terre-clair);border-color:var(--terre-clair)}
+.bouton--encre{border-color:rgba(34,26,22,.32);color:var(--encre)}
+.bouton--encre:hover{background:var(--encre);border-color:var(--encre);color:var(--creme)}
 .indice{
   position:absolute;right:max(4vw,18px);bottom:34px;display:flex;align-items:center;gap:10px;
   font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,233,216,.6);
@@ -312,10 +314,13 @@ html:not(.js) .defile__piste{overflow-x:auto}
 .album__cov img{position:relative;z-index:1;width:100%;border-radius:3px;
   box-shadow:0 40px 80px -44px rgba(34,26,22,.8)}
 .pistes{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--filet)}
-.pistes li{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--filet);
-  font-family:var(--serif);font-size:clamp(18px,2vw,25px);transition:color .3s,transform .3s}
-.pistes li:hover{color:var(--terre);transform:translateX(6px)}
+.pistes li{border-bottom:1px solid var(--filet);transition:color .3s}
+.pistes a{display:flex;align-items:baseline;gap:14px;padding:14px 0;text-decoration:none;color:inherit;
+  font-family:var(--serif);font-size:clamp(18px,2vw,25px);transition:transform .3s,color .3s}
+.pistes a:hover{color:var(--terre);transform:translateX(6px)}
 .pistes .n{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--terre);min-width:2.2em}
+.pistes .clip{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--creme);background:var(--terre);padding:3px 9px;border-radius:20px;white-space:nowrap}
 .pistes .d{margin-left:auto;font-family:var(--sans);font-size:12px;color:var(--gris);letter-spacing:.1em}
 
 /* ---------- chaînes : lignes qui se remplissent ---------- */
@@ -563,6 +568,7 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
         <a class="bouton" href="https://www.youtube.com/@lafranceenambiances" target="_blank" rel="noopener">Les 18 films sur YouTube</a>
       </p>
     </div>
+  </div>
 </div>
 
 <!-- 03 DISQUES -->
@@ -572,7 +578,7 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
       <span class="filigrane" aria-hidden="true">03</span>
       <span class="num">03</span>
       <h2>Les <em>disques</em></h2>
-      <p class="sec__note">Un premier album, six titres, entièrement généré en local.</p>
+      <p class="sec__note">Six titres, en ligne depuis le 5 décembre.</p>
     </div>
     <div class="album">
       <div class="album__cov reveal">
@@ -580,16 +586,25 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
         <img class="decor" src="img/album.jpg" alt="Pochette de l'album — un A sur fond sombre">
       </div>
       <div class="reveal">
-        <p class="etiquette">Album · sortie prochaine</p>
-        <p style="margin:0 0 6px;color:var(--gris)">Chansons en français, écrites et chantées par la machine, mixées à la maison. Distribution en cours d'ouverture sur les plateformes de streaming.</p>
+        <p class="etiquette">Album · en ligne depuis le 5 décembre</p>
+        <p style="margin:0 0 6px;color:var(--gris)">Six chansons douces pour les jours difficiles, écrites et chantées par la machine, mixées à la maison. L'album complet se regarde d'un seul film de 14 minutes ; chaque titre a son chapitre, et se laisse écouter seul.</p>
         <ol class="pistes">
-          <li class="reveal"><span class="n">01</span> Respire un coup <span class="d">à paraître</span></li>
-          <li class="reveal"><span class="n">02</span> Personne d'autre que toi <span class="d">à paraître</span></li>
-          <li class="reveal"><span class="n">03</span> On est là <span class="d">à paraître</span></li>
-          <li class="reveal"><span class="n">04</span> Ton corps fait de son mieux <span class="d">à paraître</span></li>
-          <li class="reveal"><span class="n">05</span> Demain on verra <span class="d">à paraître</span></li>
-          <li class="reveal"><span class="n">06</span> Bonne nuit <span class="d">à paraître</span></li>
+          <li class="reveal"><a href="https://youtu.be/Y3GmcJnP9ck?t=0"><span class="n">01</span>Respire un coup<span class="clip">clip le 8/12</span><span class="d">2:31</span></a></li>
+          <li class="reveal"><a href="https://youtu.be/Y3GmcJnP9ck?t=152"><span class="n">02</span>Personne d'autre que toi<span class="d">2:11</span></a></li>
+          <li class="reveal"><a href="https://youtu.be/Y3GmcJnP9ck?t=285"><span class="n">03</span>On est là<span class="d">2:25</span></a></li>
+          <li class="reveal"><a href="https://youtu.be/Y3GmcJnP9ck?t=431"><span class="n">04</span>Ton corps fait de son mieux<span class="d">2:43</span></a></li>
+          <li class="reveal"><a href="https://youtu.be/Y3GmcJnP9ck?t=595"><span class="n">05</span>Demain, on verra<span class="d">2:00</span></a></li>
+          <li class="reveal"><a href="https://youtu.be/Y3GmcJnP9ck?t=716"><span class="n">06</span>Bonne nuit<span class="d">2:14</span></a></li>
         </ol>
+        <p style="margin:18px 0 0;color:var(--gris);font-size:15px">
+          Le premier clip, <strong>« Respire un coup »</strong> (1 min 35), sort <strong>mardi 8 décembre à 18 h</strong> ;
+          les suivants viendront au fil des sorties. L'album est sur YouTube aujourd'hui, l'ouverture aux
+          plateformes de streaming suit.
+        </p>
+        <div class="hero__liens" style="margin-top:24px;animation:none">
+          <a class="bouton bouton--plein" href="https://youtu.be/Y3GmcJnP9ck" target="_blank" rel="noopener">Écouter l'album · 14 min</a>
+          <a class="bouton bouton--encre" href="https://www.youtube.com/playlist?list=PLO3EWxRCtMHM" target="_blank" rel="noopener">La playlist « T'as le droit »</a>
+        </div>
       </div>
     </div>
   </div>
