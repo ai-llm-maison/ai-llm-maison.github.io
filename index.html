@@ -185,7 +185,8 @@ h2 em{font-style:italic;color:var(--argile)}
 /* cartes */
 .grille{display:grid;gap:clamp(16px,2.4vw,34px)}
 .grille--2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:900px){.grille--2{grid-template-columns:1fr}}
+.grille--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.grille--2,.grille--3{grid-template-columns:1fr}}
 
 .carte{
   position:relative;display:block;text-decoration:none;color:inherit;
@@ -195,7 +196,9 @@ h2 em{font-style:italic;color:var(--argile)}
 }
 a.carte:hover{transform:translateY(-8px);box-shadow:0 34px 60px -34px rgba(34,26,22,.6);border-color:rgba(34,26,22,.28)}
 .carte__visuel{aspect-ratio:4/3;max-height:58vh;overflow:hidden;background:var(--creme-2)}
-@media(max-width:900px){.carte__visuel{aspect-ratio:4/5;max-height:none}}
+/* les deux séries sont tournées en vertical : la carte garde leur cadre natif (2:3) */
+.carte__visuel--serie{aspect-ratio:2/3;max-height:none}
+@media(max-width:900px){.carte__visuel{aspect-ratio:4/5;max-height:none}.carte__visuel--serie{aspect-ratio:2/3}}
 .carte__visuel img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 a.carte:hover .carte__visuel img{transform:scale(1.06)}
 .carte__tx{padding:22px 22px 26px}
@@ -324,8 +327,10 @@ html:not(.js) .defile__piste{overflow-x:auto}
 .pistes .d{margin-left:auto;font-family:var(--sans);font-size:12px;color:var(--gris);letter-spacing:.1em}
 
 /* ---------- chaînes : lignes qui se remplissent ---------- */
-.grille--chaines{grid-template-columns:repeat(2,1fr)}
-@media(max-width:900px){.grille--chaines{grid-template-columns:1fr}}
+/* neuf entrées (4 YouTube, 3 TikTok, 2 Instagram) : trois colonnes tombent juste */
+.grille--chaines{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.grille--chaines{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.grille--chaines{grid-template-columns:1fr}}
 .chaine{
   position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;
   padding:22px 24px;text-decoration:none;border:1px solid var(--filet);border-radius:3px;
@@ -451,7 +456,7 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
     </div>
     <div class="grille grille--2">
       <a class="carte reveal" href="https://www.youtube.com/@FruitVilleOfficiel" target="_blank" rel="noopener">
-        <div class="carte__visuel decor"><img src="img/alsace.jpg" alt="Intérieur d'une ferme alsacienne, feu de cheminée"></div>
+        <div class="carte__visuel carte__visuel--serie decor"><img src="img/serie-fruitville.jpg" alt="Trois fruits policiers sur la place du village de FruitVille, sous des guirlandes de fanions"></div>
         <div class="carte__tx">
           <p class="etiquette">Série animée · Saison 3 en cours</p>
           <h3>FruitVille</h3>
@@ -460,9 +465,9 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
         </div>
       </a>
       <a class="carte reveal" href="https://www.youtube.com/@ChloéLaFraiseOfficiel" target="_blank" rel="noopener">
-        <div class="carte__visuel decor"><img src="img/jura.jpg" alt="Lac gelé dans les collines, brume au crépuscule"></div>
+        <div class="carte__visuel carte__visuel--serie decor"><img src="img/serie-chloe.jpg" alt="Chloé la Fraise, la mascotte fraise souriante sur son fond rose"></div>
         <div class="carte__tx">
-          <p class="etiquette">Série courte · plus de 70 épisodes</p>
+          <p class="etiquette">Série courte · plus de 80 épisodes</p>
           <h3>Chloé la Fraise</h3>
           <p>Une fraise curieuse promène son chapeau et ses gants dans les départements français : une ville, une blague, soixante secondes. Le ton est celui des cartoons d'avant, un peu insolent.</p>
           <p class="carte__pied">Regarder sur YouTube</p>
@@ -617,9 +622,17 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
       <span class="filigrane" aria-hidden="true">04</span>
       <span class="num">04</span>
       <h2>Les <em>applications</em></h2>
-      <p class="sec__note">Gratuites, sans compte, sans publicité.</p>
+      <p class="sec__note">Gratuites, sans compte, sans publicité. Une seule a une version Pro facultative.</p>
     </div>
-    <div class="grille grille--2">
+    <div class="grille grille--3">
+      <a class="carte reveal" href="https://play.google.com/store/apps/details?id=com.aillmmaison.manifest" target="_blank" rel="noopener">
+        <div class="carte__tx" style="padding-top:28px">
+          <p class="etiquette">Android · en ligne</p>
+          <h3>Manifest</h3>
+          <p>Un journal de manifestations : tu écris ce que tu veux voir arriver, l'app le garde et te rappelle de le relire. Rituel 3-6-9, suivi d'humeur, respirations apaisantes. Le journal reste sur le téléphone.</p>
+          <p class="carte__pied">Voir sur Google Play</p>
+        </div>
+      </a>
       <div class="carte carte--attente reveal">
         <div class="carte__tx" style="padding-top:28px">
           <p class="etiquette">Android · en préparation</p>
@@ -652,6 +665,7 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
       <a class="chaine reveal" href="https://www.youtube.com/@FruitVilleOfficiel" target="_blank" rel="noopener"><span class="res">YouTube</span><span class="nom">FruitVille</span><span class="fleche">↗</span></a>
       <a class="chaine reveal" href="https://www.youtube.com/@ChloéLaFraiseOfficiel" target="_blank" rel="noopener"><span class="res">YouTube</span><span class="nom">Chloé la Fraise</span><span class="fleche">↗</span></a>
       <a class="chaine reveal" href="https://www.youtube.com/@lafranceenambiances" target="_blank" rel="noopener"><span class="res">YouTube</span><span class="nom">La France en ambiances</span><span class="fleche">↗</span></a>
+      <a class="chaine reveal" href="https://www.youtube.com/@AillmGaming" target="_blank" rel="noopener"><span class="res">YouTube</span><span class="nom">Aillm Gaming</span><span class="fleche">↗</span></a>
       <a class="chaine reveal" href="https://www.tiktok.com/@fruitville.fr" target="_blank" rel="noopener"><span class="res">TikTok</span><span class="nom">@fruitville.fr</span><span class="fleche">↗</span></a>
       <a class="chaine reveal" href="https://www.tiktok.com/@chloelafraise" target="_blank" rel="noopener"><span class="res">TikTok</span><span class="nom">@chloelafraise</span><span class="fleche">↗</span></a>
       <a class="chaine reveal" href="https://www.tiktok.com/@la.france.en.ambi" target="_blank" rel="noopener"><span class="res">TikTok</span><span class="nom">@la.france.en.ambi</span><span class="fleche">↗</span></a>
@@ -682,6 +696,7 @@ html:not(.js) .reveal,html:not(.js) .decor{opacity:1;transform:none;clip-path:no
     </div>
     <nav>
       <a href="https://ai-llm-maison.github.io/france-ambiances/" target="_blank" rel="noopener">La France en ambiances</a>
+      <a href="https://ai-llm-maison.github.io/manifest-privacy/" target="_blank" rel="noopener">Confidentialité — Manifest</a>
       <a href="https://ai-llm-maison.github.io/vynlcollector-privacy/" target="_blank" rel="noopener">Confidentialité — VynlCollector</a>
       <a href="mailto:aillmmaison@gmail.com">Écrire à la maison</a>
     </nav>
